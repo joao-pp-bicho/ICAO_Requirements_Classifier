@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Starting Page</title>
+    <link rel="stylesheet" href="../static/css/start_app.css">
+    <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet">
+</head>
+ <style>
+       .user-info {
+            position: absolute; /* Posicionamento relativo ao elemento pai mais próximo com posição não estática */
+            top: 20px; /* Ajuste conforme necessário para mover para baixo a partir do topo da página */
+            right: 20px; /* Ajuste conforme necessário para mover para a esquerda a partir da direita da página */
+            padding: 10px;
+            font-size: 1em; /* Mantém o tamanho da fonte do seu design */
+            color: white; /* Mantém a cor da fonte branca como no seu design */
+            z-index: 10; /* Garante que o texto fique acima dos outros elementos, ajuste se necessário */
+            text-align: right; /* Alinha o texto à direita */
+        }
+
+        .user-info:hover {
+            background-color: rgba(255, 255, 255, 0.3); /* Efeito de hover para interatividade */
+            cursor: pointer; /* Muda o cursor para indicar que é clicável */
+        }
+        .top-right-button {
+            position: absolute; /* Posição absoluta */
+            top: 20px; /* 20 pixels do topo */
+            right: 20px; /* 20 pixels da direita */
+            z-index: 1000;
+
+        }
+
+    </style>
+<body>
+    <div class="banner">
+        <div class="navbar">
+            <img src="https://gci.iscte-iul.pt/2022/identidade/files/brand_v2/iscte/rgb/pt/iscte_description_vertical/positive/rgb_iscte_pt_vertical_positive_proxy_2.jpg" class="logo">
+
+        </div>
+
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button class="top-right-button" type="submit"><span></span> LOGOUT</button>
+            </form>
+
+
+        <div class="content">
+
+
+            <h1> Classificação de Fotos Institucionais</h1>
+            <p>Vamos começar, vais agora classificar 200 fotos, 100 para cada requisito!</p>
+            <div>
+                    <form method="post" action="{% url 'avaliacao' %}">
+                        {% csrf_token %}
+                        <button type="submit"><span></span> COMEÇAR</button>
+                    </form>
+            </div>
+
+        </div>
+    </div>
+
+
+</body>
+</html>

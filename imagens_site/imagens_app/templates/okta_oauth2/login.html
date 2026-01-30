@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins" rel="stylesheet">
+    <link href="https://global.oktacdn.com/okta-signin-widget/6.0.1/css/okta-sign-in.min.css" type="text/css" rel="stylesheet"/>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .login-container {
+            text-align: center;
+        }
+        .login-button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+        }
+        .login-button img {
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2>Identity</h2>
+        <p>Bem vindo, Faça o Login!</p>
+        <a class="login-button" href="{{ issuer }}/v1/authorize?client_id={{ client_id }}&response_type=code&scope=openid profile email offline_access&redirect_uri={{ redirect_uri }}&state=state-296bc9a0-a2a2-4a57-be1a-d0e2fd9bb601&nonce=g5ly497e8ps">
+            {% load static %}
+            <img src="{% static 'images/lock_icon.png' %}" alt="" width="24" height="24">
+            login.iscte-iul.pt
+        </a>
+    </div>
+
+
+    <script>
+        // As variáveis do Django são passadas como um dicionário para o contexto do template.
+        // Aqui, estamos convertendo essas variáveis para um objeto JavaScript.
+        const oktaConfig = {
+            clientId: "{{ config.clientId }}",
+            url: "{{ config.url }}",
+            redirectUri: "{{ config.redirectUri }}",
+            scope: "{{ config.scope }}",
+            issuer: "{{ config.issuer }}",
+        };
+
+        // Agora, usamos console.log para exibir as configurações na consola do navegador.
+        console.log("Configurações do Okta:", oktaConfig);
+    </script>
+</body>
+</html>

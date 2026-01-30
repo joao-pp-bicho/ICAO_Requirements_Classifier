@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Criar Conta</title>
+    <link rel="stylesheet" href="../static/css/start_app.css">
+</head>
+<style>
+      input[type="text"], input[type="password"] {
+    width: 30%;        /* Define a largura máxima */
+    padding: 10px;      /* Adiciona algum preenchimento interno */
+    margin: 10px 0;     /* Adiciona espaço acima e abaixo */
+    display: inline-block;
+    border: 1px solid #ccc;
+    border-radius: 4px; /* Arredonda os cantos das caixas de texto */
+    box-sizing: border-box; /* Faz com que o padding não afete a largura total */
+    font-size: 1.2em;   /* Aumenta o tamanho da fonte */
+  }
+
+</style>
+<body>
+    <div class="banner">
+        <div class="navbar">
+            <img src="https://gci.iscte-iul.pt/2022/identidade/files/brand_v2/iscte/rgb/pt/iscte_description_vertical/positive/rgb_iscte_pt_vertical_positive_proxy_2.jpg" class="logo">
+        </div>
+        <div class="container">
+            <div class="content">
+                <h1>CRIAÇÃO DE CONTA</h1>
+
+                  <form method="post">
+                    {% csrf_token %}
+                    {% for field in form %}
+                      <p>
+                        {{ field.label_tag }}<br>
+                        {{ field }}
+                        {% for error in field.errors %}
+                          <p style="color: red">{{ error }}</p>
+                        {% endfor %}
+                      </p>
+                    {% endfor %}
+                    <button type="submit" class="btn btn-success"><span></span>CRIAR CONTA</button>
+                  </form>
+
+            </div>
+        </div>
+    </div>
+
+
+</body>
+</html>

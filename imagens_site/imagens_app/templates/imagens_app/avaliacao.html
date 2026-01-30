@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <!-- Inclua o jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <title>Institutional Photo Classification</title>
+ <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: row;
+            height: 100vh;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url(../../static/images/background_image.png);
+            background-size: cover;
+            background-position: center;
+
+        }
+
+        #tutorial-container,
+        #classification-container {
+            text-align: center;
+            padding: 20px;
+            flex: 1;
+        }
+
+        #tutorial {
+            background-color: #dcdcdc;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 500px;
+            height: auto;
+            margin: 0 auto;
+        }
+
+        #classification {
+            background-color: #dcdcdc;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #fff;
+            font-size: 50px;
+        }
+
+        .tutorial p {
+            margin: 2000px auto;
+            font-weight: 300;
+            line-height: 25px;
+        }
+
+        #correct-image,
+        #incorrect-image {
+            margin-bottom: 10px;
+        }
+
+        #question {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+       .form-container {
+            text-align: center;
+            padding: 20px;
+            flex: 1;
+        }
+
+
+    button {
+        color: #fff;
+        margin: 10px;
+        padding: 15px 30px; /* Larger buttons for easier clicking */
+        font-size: 18px; /* Larger font size for readability */
+        font-weight: bold; /* Bold font for the button text */
+        letter-spacing: 1px; /* Spacing out letters for a premium look */
+        transition: background-color 0.3s ease; /* Smooth background color transition */
+    }
+
+    button:hover {
+        opacity: 0.8; /* Slight transparency on hover for feedback */
+    }
+
+    .greenButton {
+        background-color: #4CAF50; /* A more vibrant green */
+    }
+
+    .redButton {
+        background-color: #F44336; /* A more vibrant red */
+    }
+    </style>
+</head>
+<body>
+    <div id="tutorial-container">
+        <h1>Classificação de Fotos Institucionais</h1>
+        <div id="tutorial">
+            <!-- Add your tutorial information here -->
+            <h2>Requisito a classificar:</h2>
+            <h2>{{ requirement_def }}</h2>
+            <h2>EXEMPLOS</h2>
+
+
+            {% if reverse_binary == 0 %}
+                <div id="correct-image">
+                    <img src="{{ right_way }}" alt="Foto do caminho correto">
+                    <p>Classificar como SIM</p>
+                </div>
+                <div id="incorrect-image">
+                    <img src="{{ wrong_way }}" alt="Foto do caminho errado">
+                    <p>Classificar como NÃO</p>
+                    <p> </p>
+                    <p> </p>
+                </div>
+            {% else %}
+            <div id="correct-image">
+                <img src="{{ wrong_way }}" alt="Foto do caminho correto">
+                <p>Classificar como SIM</p>
+            </div>
+            <div id="incorrect-image">
+                <img src="{{ right_way }}" alt="Foto do caminho errado">
+                <p>Classificar como NÃO</p>
+                <p> </p>
+                <p> </p>
+            </div>
+            {% endif %}
+
+
+
+        </div>
+    </div>
+
+    <div id="classification-container" class="form-container">
+        <div id="classification">
+            <div id="question">
+                <p>{{ question }}</p>
+            </div>
+            {% load static %}
+            <img src="{% static photo_path %}" alt="Foto a ser Avaliada" style="height:240px; max-width: 400px;">
+            <p> </p>
+
+
+                    {% if reverse_binary == 0 %}
+                        <button type="button" class="greenButton" onclick="submitEvaluation(1)">SIM</button>
+                        <button type="button" class="redButton" onclick="submitEvaluation(2)">NÃO</button>
+
+                    {% else %}
+                        <button type="button" class="greenButton" onclick="submitEvaluation(2)">SIM</button>
+                        <button type="button" class="redButton" onclick="submitEvaluation(1)">NÃO</button>
+
+                    {% endif %}
+
+            <p>Número de interações: {{ number_interactions }}</p>
+            <p>Total de linhas a classificar: {{ total_left }}</p>
+            <p>Total de linhas para este requisito: {{ photo_in_requirement }}</p>
+
+        </div>
+
+
+
+    </div>
+
+
+    <!-- index.html -->
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script>
+        function getCookie(name) {
+            var cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                var cookies = document.cookie.split(';');
+                for (var i = 0; i < cookies.length; i++) {
+                    var cookie = jQuery.trim(cookies[i]);
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+        function submitEvaluation(choice) {
+            var csrftoken = getCookie('csrftoken');
+
+            var evaluationData = {
+                requirement_id: "{{ requirement_id }}",
+                photo_id: "{{ photo_id }}",
+                evaluation: choice
+            };
+
+            $.ajax({
+                type: 'POST',
+                url: '/avaliacao/',
+                contentType: 'application/json; charset=utf-8',
+                headers: {
+                    'X-CSRFToken': csrftoken
+                },
+                data: JSON.stringify(evaluationData),
+                dataType: 'json',
+                success: function(data) {
+                    // Lógica de sucesso (opcional)
+                    console.log('Avaliação enviada com sucesso');
+
+                    // Continue a fazer alterações na base de dados ou execute outras ações desejadas
+
+                    // Exemplo: Atualizar a página
+                    location.reload();
+                },
+                error: function(error) {
+                    // Lógica de erro (opcional)
+                    console.error('Erro ao enviar avaliação:', error);
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Middle Page</title>
+    <link rel="stylesheet" href="../static/css/start_app.css">
+</head>
+ <style>
+       .user-info {
+            position: absolute; /* Posicionamento relativo ao elemento pai mais próximo com posição não estática */
+            top: 20px; /* Ajuste conforme necessário para mover para baixo a partir do topo da página */
+            right: 20px; /* Ajuste conforme necessário para mover para a esquerda a partir da direita da página */
+            padding: 10px;
+            font-size: 1em; /* Mantém o tamanho da fonte do seu design */
+            color: white; /* Mantém a cor da fonte branca como no seu design */
+            z-index: 10; /* Garante que o texto fique acima dos outros elementos, ajuste se necessário */
+            text-align: right; /* Alinha o texto à direita */
+        }
+
+
+ </style>
+
+<body>
+    <div class="banner">
+        <div class="navbar">
+            <img src="https://gci.iscte-iul.pt/2022/identidade/files/brand_v2/iscte/rgb/pt/iscte_description_vertical/positive/rgb_iscte_pt_vertical_positive_proxy_2.jpg" class="logo">
+        </div>
+
+
+        <div class="content">
+            <h1> 1º Requisito concluído!</h1>
+            <p>Ao carregares no botão CONTINUAR irás classificar um 2º Requisito</p>
+            <p>ATENÇÃO!! A pergunta agora é diferente</p>
+            <div>
+                    <form method="post" action="{% url 'avaliacao' %}">
+                        {% csrf_token %}
+                        <button type="submit"><span></span> CONTINUAR</button>
+                    </form>
+            </div>
+
+        </div>
+    </div>
+
+
+</body>
+</html>

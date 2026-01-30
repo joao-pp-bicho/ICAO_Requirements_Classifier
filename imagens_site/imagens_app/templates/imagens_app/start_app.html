@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Starting Page</title>
+    <link rel="stylesheet" href="../static/css/start_app.css">
+    <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet">
+</head>
+ <style>
+       .user-info {
+            position: absolute; /* Posicionamento relativo ao elemento pai mais próximo com posição não estática */
+            top: 20px; /* Ajuste conforme necessário para mover para baixo a partir do topo da página */
+            right: 20px; /* Ajuste conforme necessário para mover para a esquerda a partir da direita da página */
+            padding: 10px;
+            font-size: 1em; /* Mantém o tamanho da fonte do seu design */
+            color: white; /* Mantém a cor da fonte branca como no seu design */
+            z-index: 10; /* Garante que o texto fique acima dos outros elementos, ajuste se necessário */
+            text-align: right; /* Alinha o texto à direita */
+        }
+
+        .user-info:hover {
+            background-color: rgba(255, 255, 255, 0.3); /* Efeito de hover para interatividade */
+            cursor: pointer; /* Muda o cursor para indicar que é clicável */
+        }
+
+    </style>
+<body>
+    <div class="banner">
+        <div class="navbar">
+            <img src="https://gci.iscte-iul.pt/2022/identidade/files/brand_v2/iscte/rgb/pt/iscte_description_vertical/positive/rgb_iscte_pt_vertical_positive_proxy_2.jpg" class="logo">
+
+        </div>
+        <div class="content">
+            <h1> Classificação de Fotos Institucionais</h1>
+            <p>Necessitas de pertencer ao ISCTE para participar</p>
+            <div>
+                <button class="login-button" onclick="window.location.href='{{ issuer }}/v1/authorize?client_id={{ client_id }}&response_type=code&scope=openid profile email offline_access&redirect_uri={{ redirect_uri }}&state=state-296bc9a0-a2a2-4a57-be1a-d0e2fd9bb601&nonce=g5ly497e8ps'"><span></span> AUTENTICAR </button>
+            </div>
+
+        </div>
+    </div>
+
+ <script src="https://global.oktacdn.com/okta-signin-widget/6.0.1/js/okta-sign-in.min.js" type="text/javascript"></script>
+
+
+</body>
+</html>
